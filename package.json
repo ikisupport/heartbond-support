@@ -24,6 +24,7 @@
   },
   "dependencies": {
     "@react-router/node": "7.18.4",
+    "@telemetrydeck/sdk": "2.0.4",
     "isbot": "5.2.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",

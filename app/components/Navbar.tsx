@@ -1,7 +1,13 @@
+/*
+ * SPDX-FileCopyrightText: © 2026-Present IKI Systems
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import { Link } from 'react-router';
 import s from './Navbar.module.css';
 import { asset } from '../lib/asset';
 import { useLocaleApi } from '../lib/locale';
+import { signal } from '../lib/telemetry';
 import { useTheme, type ThemeChoice } from '../lib/theme';
 
 /**
@@ -38,6 +44,18 @@ export function Navbar() {
   const linkProps = (routePath: string) =>
     isActive(routePath) ? { className: s.active, 'aria-current': 'page' as const } : {};
 
+  /**
+   * Record a deliberate appearance change, never the theme a visitor arrives
+   * with. This lives in `onChange` rather than an effect on `themeChoice` for
+   * that reason: an effect would also fire for the pre-paint restore on every
+   * page load, and the resulting counts would describe stored preferences
+   * instead of choices.
+   */
+  const chooseTheme = (choice: ThemeChoice) => {
+    setTheme(choice);
+    signal('theme.choice', { placement: 'navbar', choice });
+  };
+
   return (
     <header className={s.nav}>
       <div className={`container ${s.nav__inner}`}>
@@ -71,7 +89,7 @@ export function Navbar() {
           <span className="visually-hidden">{copy.nav.theme.label}</span>
           <select
             value={themeChoice}
-            onChange={e => setTheme(e.target.value as ThemeChoice)}
+            onChange={e => chooseTheme(e.target.value as ThemeChoice)}
             aria-label={copy.nav.theme.label}
           >
             <option value="system">{copy.nav.theme.system}</option>

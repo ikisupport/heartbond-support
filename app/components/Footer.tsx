@@ -1,6 +1,12 @@
+/*
+ * SPDX-FileCopyrightText: © 2026-Present IKI Systems
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import { Link } from 'react-router';
 import s from './Footer.module.css';
 import { useLocaleApi } from '../lib/locale';
+import { signal } from '../lib/telemetry';
 
 /**
  * Shared footer: the same four page links as the navbar, a link out to IKI
@@ -26,7 +32,15 @@ export function Footer() {
           <Link to={locale.path('getting-started')}>{copy.app.footer.links.gettingStarted}</Link>
           <Link to={locale.path('privacy')}>{copy.app.footer.links.privacy}</Link>
           <Link to={locale.path('terms')}>{copy.app.footer.links.terms}</Link>
-          <a href={copy.links.ikiSystemsHome} target="_blank" rel="noopener noreferrer">
+          {/* Only this anchor reports `cta.iki_systems`. The copyright line
+              below carries a second link to the same URL, and wiring both
+              would count one visitor's single click twice. */}
+          <a
+            href={copy.links.ikiSystemsHome}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => signal('cta.iki_systems', { placement: 'footer' })}
+          >
             {copy.app.footer.links.ikiSystems}
           </a>
         </nav>

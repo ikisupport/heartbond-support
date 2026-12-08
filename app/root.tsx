@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: © 2026-Present IKI Systems
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import {
   Links,
   Meta,
@@ -11,9 +16,11 @@ import {
 import { useEffect } from 'react';
 import { THEME_PREPAINT_JS, THEME_TOKENS_CSS } from './generated/theme-prelude';
 import { resolveRoute } from './lib/route-resolve';
+import { useTelemetry } from './lib/telemetry';
 import { ThemeProvider } from './lib/theme';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { LocalOnlyBadge } from './components/LocalOnlyBadge';
 import '@site/styles.css';
 import shell from './root.module.css';
 
@@ -66,9 +73,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
  * Angular put SEO init in the shell constructor; here the head is a pure
  * `meta` export per route (app/head.ts), because a service reacting to
  * navigation has nothing to react to during prerender.
+ *
+ * Telemetry is wired here rather than in `Layout` for the same reason: it is a
+ * browser-only effect, and no `<script>` tag can count a client-side
+ * navigation in a prerendered SPA.
  */
 export default function App() {
   useHashScroll();
+  useTelemetry();
 
   return (
     <ThemeProvider>
@@ -78,6 +90,9 @@ export default function App() {
           <Outlet />
         </main>
         <Footer />
+        {/* Dev server only: `import.meta.env.DEV` is `false` in a build, which
+            drops the component and its module from the published bundle. */}
+        {import.meta.env.DEV && <LocalOnlyBadge />}
       </app-root>
     </ThemeProvider>
   );
