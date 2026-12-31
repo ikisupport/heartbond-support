@@ -170,7 +170,7 @@
       {
         "heading": "Allow access to Health",
         "paragraphs": [
-          "On iPhone or iPad, HeartBond asks for permission to read heart rate, heart rate variability (SDNN), heartbeat series, and sleep analysis from Health. Grant it. The app does not write to Health.",
+          "On iPhone or iPad, HeartBond asks for permission to read heart rate, heart rate variability (SDNN), heartbeat series, sleep analysis, workouts, VO₂ max estimates, and weight from Health. Grant it. The app does not write to Health.",
           "Nothing is read before you grant access. You can review or withdraw that access in the Health app under Sources."
         ],
         "placeholder": "",
@@ -179,7 +179,7 @@
           "alt": "The Health Access sheet on iPhone in dark mode, with Beat-to-Beat Measurements, Heart Rate, and Heart Rate Variability turned on.",
           "caption": [
             "Health Access. iOS asks for permission before HeartBond can read Health data.",
-            "Beat-to-Beat Measurements, Heart Rate, Heart Rate Variability, and Sleep are the topics HeartBond requests. This sheet predates Sleep. Turn off any topic you do not want to share."
+            "Beat-to-Beat Measurements, Cardio Fitness, Heart Rate, Heart Rate Variability, Sleep, Weight, and Workouts are the topics HeartBond requests. Cardio Fitness is where Health keeps VO₂ max estimates. This sheet predates Cardio Fitness, Sleep, Weight, and Workouts. Turn off any topic you do not want to share."
           ]
         }
       },
@@ -233,7 +233,7 @@
       {
         "heading": "What is read",
         "paragraphs": [
-          "HeartBond requests permission to read heart rate, heart rate variability (SDNN), heartbeat series, and sleep analysis. It graphs heart rate and HRV, and draws each night's sleep stages behind them. It does not write samples back to Health."
+          "HeartBond requests permission to read heart rate, heart rate variability (SDNN), heartbeat series, sleep analysis, workouts, VO₂ max estimates, and weight. It graphs heart rate and HRV, and draws each night's sleep stages behind them. Workouts and VO₂ max estimates are read whether or not you have chosen to show them. Weight is read only while Show Weight is on. HeartBond does not write samples back to Health."
         ]
       },
       {
@@ -245,7 +245,7 @@
       {
         "heading": "iCloud sync",
         "paragraphs": [
-          "The app follows Apple's iCloud guidelines and uses iCloud only for content you choose to sync across your own devices. Downloaded sample days, Keep all samples markers, and per-device graph colors travel through your iCloud account. Graph size and most display preferences stay on that device."
+          "The app follows Apple's iCloud guidelines and uses iCloud only for content you choose to sync across your own devices. Downloaded sample days, Keep all samples markers, and per-device graph colors travel through your iCloud account. The sleep, workouts, VO₂ max estimates, and weight that HeartBond reads travel with them. Graph size and most display preferences stay on that device."
         ]
       },
       {

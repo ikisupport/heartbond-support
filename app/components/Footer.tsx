@@ -3,10 +3,14 @@
  * SPDX-License-Identifier: LicenseRef-Proprietary
  */
 
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import s from './Footer.module.css';
 import { useLocaleApi } from '../lib/locale';
 import { signal } from '../lib/telemetry';
+
+/** The year of the build, set by `define` in vite.config.ts. */
+declare const __BUILD_YEAR__: number;
 
 /**
  * Shared footer: the same four page links as the navbar, a link out to IKI
@@ -20,8 +24,15 @@ export function Footer() {
   const locale = useLocaleApi();
   const { copy } = locale;
 
+  // The prerendered page carries the year it was built in, and hydration keeps
+  // that HTML. Starting from the same build year and then moving to the
+  // visitor's year is what makes React write the line again; starting from
+  // `new Date()` would change no state and leave the old year on the page.
+  const [year, setYear] = useState(__BUILD_YEAR__);
+  useEffect(() => setYear(new Date().getFullYear()), []);
+
   const copyright = copy.app.footer.copyrightHtml
-    .replace('{{year}}', String(new Date().getFullYear()))
+    .replace('{{year}}', String(year))
     .replace('{{ikiSystemsHome}}', copy.links.ikiSystemsHome);
 
   return (

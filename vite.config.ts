@@ -53,6 +53,10 @@ function localBranchEndpoint(): Plugin {
 export default defineConfig({
   plugins: [reactRouter(), tsconfigPaths(), localBranchEndpoint()],
 
+  // The year the prerendered footer shows; app/components/Footer.tsx starts from
+  // it and corrects it in the browser.
+  define: { __BUILD_YEAR__: new Date().getFullYear() },
+
   // Favicons, badges, screenshots and the app icon, served at the site root.
   publicDir: PUBLIC_DIR,
 
